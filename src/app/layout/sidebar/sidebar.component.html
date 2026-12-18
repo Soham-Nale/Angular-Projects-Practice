@@ -1,0 +1,32 @@
+<aside class="sidebar bg-dark text-white p-3">
+
+    <small class="text-secondary">
+        MAIN MENU
+    </small>
+
+    <ul class="nav flex-column mt-3">
+
+        @for (item of menuItems; track item.route) {
+
+            <li class="nav-item mb-2">
+
+                <a class="nav-link text-white"
+                   [routerLink]="item.route"
+                   routerLinkActive="active"
+                   ariaCurrentWhenActive="page">
+
+                    <i [class]="'bi ' + item.icon"
+                       class="me-2">
+                    </i>
+
+                    {{ item.label }}
+
+                </a>
+
+            </li>
+
+        }
+
+    </ul>
+
+</aside>
