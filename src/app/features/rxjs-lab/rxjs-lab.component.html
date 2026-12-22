@@ -1,0 +1,36 @@
+<h2 class="mb-4">RxJS Operator Lab</h2>
+<div class="card p-4 mb-3">
+  <h5>Higher-order mapping</h5>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    @for (op of operators; track op) {
+    <button [class]="operator === op ? 'btn btn-primary' : 'btn btn-outline-primary'" (click)="choose(op)">{{ op
+      }}</button>
+    }
+  </div>
+  <p>Each simulated request takes 1.2 seconds. Trigger three requests together and compare the outputs.</p>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" (click)="send()">Send Request</button>
+    <button class="btn btn-outline-primary" (click)="burst()">Send 3 Together</button>
+    <button class="btn btn-outline-danger" (click)="cancel()">Cancel (takeUntil)</button>
+  </div>
+</div>
+<div class="card p-4 mb-3">
+  <h5>Subject, BehaviorSubject and ReplaySubject</h5>
+  <p>Emit values before subscribing, then subscribe late to compare what each receives.</p>
+  <div class="d-flex gap-2 flex-wrap mb-3"><button class="btn btn-primary" (click)="emit()">Emit Value</button><button
+      class="btn btn-outline-primary" (click)="resetSubscribers(); subscribeLate()">Subscribe Late</button><button
+      class="btn btn-outline-secondary" (click)="resetSubscribers()">Unsubscribe</button></div>
+  <p>Subject: {{ subjectLog }}</p>
+  <p>BehaviorSubject: {{ behaviorLog }}</p>
+  <p>ReplaySubject(2): {{ replayLog }}</p>
+  <p>combineLatest + shareReplay: {{ combined$ | async }}</p>
+  <div class="d-flex gap-2"><button class="btn btn-outline-primary" (click)="runForkJoin()">Run forkJoin</button><button
+      class="btn btn-outline-primary" (click)="runRetry()">Retry Twice</button></div>
+</div>
+<div class="card p-4">
+  <div class="d-flex justify-content-between mb-2">
+    <h5>Event log</h5><button class="btn btn-sm btn-outline-secondary" (click)="clearLogs()">Clear</button>
+  </div>
+  @for (log of logs; track $index) { <div class="font-monospace small">{{ log }}</div> } @empty { <p>No events yet.</p>
+  }
+</div>

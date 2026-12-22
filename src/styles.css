@@ -1,0 +1,4 @@
+body { background: #f5f6fa; margin: 0; }
+a { cursor: pointer; }
+.card { border-radius: .65rem; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }

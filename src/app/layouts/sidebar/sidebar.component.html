@@ -1,0 +1,9 @@
+<nav class="sidebar bg-dark p-3">
+    <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link">Dashboard</a>
+    <a routerLink="/admin/employees" routerLinkActive="active" class="nav-link">Employees</a>
+    @if (isAdmin$ | async) {
+    <a routerLink="/admin/departments" routerLinkActive="active" class="nav-link">Departments</a>
+    }
+    <a routerLink="/admin/profile" routerLinkActive="active" class="nav-link">Profile</a>
+    <a routerLink="/admin/rxjs-lab" routerLinkActive="active" class="nav-link">RxJS Lab</a>
+</nav>

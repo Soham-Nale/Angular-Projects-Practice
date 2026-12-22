@@ -1,0 +1,12 @@
+<h2>Departments</h2>
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+<div class="row">
+  @for (department of (departments$ | async) ?? []; track department.name) {
+  <div class="col-md-6 mb-3">
+    <div class="card p-3">
+      <h5>{{ department.name }}</h5>
+      <p>{{ department.count }} employees</p>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,13 @@
+<h2>Employee Details</h2>
+<div class="card p-4">
+  @if (employee$ | async; as employee) {
+  <h4>{{ employee.name }}</h4>
+  <p>{{ employee.email }}</p>
+  <p>Department: {{ employee.department }}</p>
+  <p>Salary: {{ employee.salary }}</p>
+  <p>Status: {{ employee.isActive ? 'Active' : 'Inactive' }}</p>
+  <p>Skills: {{ employee.skills.join(', ') }}</p>
+  <pre>{{ employee.attributes | json }}</pre>
+  } @else { <p>Loading or employee unavailable.</p> }
+  <a routerLink="/admin/employees">Back to employees</a>
+</div>

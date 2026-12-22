@@ -1,0 +1,34 @@
+<h2>Edit Employee #{{ employeeId }}</h2>
+@if (error) { <div class="alert alert-danger">{{ error }}</div> }
+@if (loading) { <p>Loading employee…</p> }
+@else {
+<div class="card p-4">
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-6 mb-3"><label for="edit-name" class="form-label">Name</label><input id="edit-name"
+          class="form-control" formControlName="name"></div>
+      <div class="col-md-6 mb-3"><label for="edit-email" class="form-label">Email</label><input id="edit-email"
+          type="email" class="form-control" formControlName="email"></div>
+      <div class="col-md-6 mb-3"><label for="edit-dept" class="form-label">Department</label><select id="edit-dept"
+          class="form-select" formControlName="department">@for (department of departments; track department) { <option
+            [value]="department">{{ department }}</option> }</select></div>
+      <div class="col-md-6 mb-3"><label for="edit-salary" class="form-label">Salary</label><input id="edit-salary"
+          type="number" class="form-control" formControlName="salary"></div>
+      <div class="col-12 mb-3"><label><input type="checkbox" class="form-check-input me-2"
+            formControlName="isActive">Active</label></div>
+    </div>
+    <div formArrayName="skills" class="mb-3">
+      <h5>Skills</h5>
+      @for (skill of skills.controls; track skill; let i = $index) {
+      <div class="d-flex gap-2 mb-2"><input class="form-control" [formControlName]="i"><button
+          class="btn btn-outline-danger" type="button" (click)="removeSkill(i)">Remove</button></div>
+      }
+      <button type="button" class="btn btn-outline-primary" (click)="addSkill()">+ Add Skill</button>
+    </div>
+    @if (employeeForm.touched && employeeForm.invalid) { <p class="text-danger">Check all required fields, email and
+      salary.</p> }
+    <button type="submit" class="btn btn-primary" [disabled]="saving">{{ saving ? 'Saving…' : 'Update Employee'
+      }}</button>
+  </form>
+</div>
+}

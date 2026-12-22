@@ -1,0 +1,8 @@
+<h2>My Profile</h2>
+@if (currentUser$ | async; as user) {
+<div class="card p-4">
+  <h4>{{ user.name }}</h4>
+  <p>Email: {{ user.email }}</p>
+  <p>Role: {{ user.role }}</p>
+</div>
+}
